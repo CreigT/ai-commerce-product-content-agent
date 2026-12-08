@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Content Agent — Day 3 | Autonomous AI Commerce</title>
+  <meta name="description" content="Free, no-key Product Content Agent. Turn a product into titles, descriptions, bullets, SEO tags and social captions in your browser. Sponsored by CREIGNIFICENT LLC.">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="icon" href="data:,">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Autonomous AI Commerce — CREIGNIFICENT AI OS">
+  <meta property="og:title" content="Product Content Agent — Day 3 | Autonomous AI Commerce">
+  <meta property="og:description" content="Titles, descriptions, bullets, SEO tags and social captions from one product. Runs fully in your browser. Sponsored by CREIGNIFICENT LLC.">
+  <meta property="og:image" content="https://raw.githubusercontent.com/CreigT/ai-commerce-product-content-agent/main/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Product Content Agent — Day 3 of Autonomous AI Commerce. Sponsored by CREIGNIFICENT LLC.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Product Content Agent — Day 3 | Autonomous AI Commerce">
+  <meta name="twitter:description" content="Titles, descriptions, bullets, SEO tags and social captions from one product. No keys, no servers. Sponsored by CREIGNIFICENT LLC.">
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/CreigT/ai-commerce-product-content-agent/main/og-card.png">
+  <meta name="twitter:image:alt" content="Product Content Agent — Day 3 of Autonomous AI Commerce.">
+
+  <style>
+    :root { --bg:#0f172a; --card:#1e293b; --card2:#273449; --text:#f1f5f9; --muted:#a8b5c9; --accent:#22d3ee; --primary:#6366f1; --primary-dark:#4f46e5; --warn:#fbbf24; --ok:#4ade80; --line:#334155; }
+    * { box-sizing:border-box; }
+    body { font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); margin:0; line-height:1.55; }
+    a { color:var(--accent); }
+    .skip { position:absolute; left:-999px; top:0; background:var(--accent); color:#0f172a; padding:.5rem 1rem; z-index:10; }
+    .skip:focus { left:0; }
+    header { padding:2rem 1rem 1.5rem; text-align:center; background:linear-gradient(135deg,#1e1b4b,#0f172a); }
+    header h1 { margin:.5rem 0 .25rem; font-size:clamp(1.6rem,5vw,2.4rem); }
+    header p { margin:0 auto; max-width:700px; color:var(--muted); }
+    .badge { display:inline-block; background:var(--primary); color:#fff; padding:.2rem .75rem; border-radius:999px; font-size:.8rem; }
+    .container { max-width:1000px; margin:0 auto; padding:1rem; }
+    section.panel { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:1.25rem; margin:1.25rem 0; }
+    h2 { margin:0 0 .75rem; font-size:1.25rem; }
+    h3 { margin:1rem 0 .4rem; font-size:1rem; color:var(--accent); }
+    label { display:block; margin:.75rem 0 .25rem; font-weight:600; font-size:.92rem; }
+    .hint { color:var(--muted); font-size:.82rem; font-weight:400; }
+    input, select, textarea { width:100%; padding:.6rem; border-radius:6px; border:1px solid var(--line); background:#334155; color:#fff; font:inherit; }
+    textarea { min-height:5.5rem; resize:vertical; }
+    .grid { display:grid; gap:0 1rem; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); }
+    .check { display:flex; gap:.5rem; align-items:center; margin-top:.9rem; font-weight:500; }
+    .check input { width:auto; }
+    button { background:var(--primary); color:#fff; border:none; padding:.65rem 1.1rem; border-radius:8px; font:inherit; font-weight:600; cursor:pointer; }
+    button:hover { background:var(--primary-dark); }
+    button.ghost { background:transparent; border:1px solid var(--primary); }
+    button.ghost:hover { background:var(--card2); }
+    button.small { padding:.3rem .7rem; font-size:.82rem; }
+    .row { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1rem; align-items:center; }
+    :focus-visible { outline:3px solid var(--warn); outline-offset:2px; }
+    .pkg { border-left:4px solid var(--accent); }
+    .box { background:#111827; border:1px solid var(--line); border-radius:8px; padding:.75rem; margin:.4rem 0; white-space:pre-wrap; word-break:break-word; }
+    .item { display:flex; gap:.6rem; align-items:flex-start; justify-content:space-between; }
+    .item .box { flex:1; margin:.25rem 0; }
+    .count { color:var(--muted); font-size:.75rem; display:block; margin-top:.25rem; }
+    .count.over { color:var(--warn); }
+    .flags { background:#3b2f0b; border:1px solid var(--warn); border-radius:8px; padding:.75rem 1rem; margin:.75rem 0; }
+    .ok { color:var(--ok); }
+    #status { min-height:1.4rem; color:var(--ok); font-weight:600; }
+    table { width:100%; border-collapse:collapse; font-size:.9rem; }
+    th, td { text-align:left; padding:.45rem .5rem; border-bottom:1px solid var(--line); vertical-align:top; }
+    th { color:var(--accent); width:28%; }
+    code { background:#111827; padding:.1rem .35rem; border-radius:4px; }
+    footer { text-align:center; padding:2rem 1rem; color:var(--muted); font-size:.9rem; border-top:1px solid var(--line); margin-top:2rem; }
+    footer strong { color:var(--text); }
+    @media (max-width:560px) { .item { flex-direction:column; } th { width:38%; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header>
+    <span class="badge">Day 3 · Product Creation / Content Agent</span>
+    <h1>Product Content Agent</h1>
+    <p>Give it a product. Get titles, a description, bullets, SEO tags and social captions — made in your browser with templates. No API keys. Nothing is sent anywhere.</p>
+  </header>
+
+  <main id="main" class="container">
+    <section class="panel" aria-labelledby="h-input">
+      <h2 id="h-input">1. Product input</h2>
+
+      <h3>Option A — load from the Day 2 Research Agent</h3>
+      <label for="research-json">Paste <code>research-output.json</code> <span class="hint">(array of products)</span></label>
+      <textarea id="research-json" spellcheck="false" placeholder='[{"name":"...","description":"...","price":"$19","score":87}]'></textarea>
+      <div class="row">
+        <button type="button" id="btn-load-json" class="ghost">Load pasted JSON</button>
+        <label for="research-file" class="hint" style="margin:0">or choose file:</label>
+        <input type="file" id="research-file" accept=".json,application/json" style="width:auto">
+        <button type="button" id="btn-load-sample" class="ghost">Load sample research</button>
+      </div>
+      <label for="research-pick">Research products <span class="hint">(pick one to fill the form)</span></label>
+      <select id="research-pick"><option value="">— none loaded —</option></select>
+
+      <h3>Option B — manual entry</h3>
+      <form id="product-form" autocomplete="off">
+        <div class="grid">
+          <div><label for="f-name">Product name *</label><input id="f-name" required maxlength="120"></div>
+          <div><label for="f-niche">Niche / category</label><input id="f-niche" maxlength="120"></div>
+          <div><label for="f-audience">Target audience</label><input id="f-audience" maxlength="120"></div>
+          <div><label for="f-benefit">Main benefit <span class="hint">(verb phrase, e.g. "save hours on reports")</span></label><input id="f-benefit" maxlength="140"></div>
+          <div><label for="f-price">Price</label><input id="f-price" maxlength="20" placeholder="$19"></div>
+          <div><label for="f-format">Format</label><input id="f-format" maxlength="60"></div>
+          <div><label for="f-tone">Tone</label><select id="f-tone"></select></div>
+          <div><label for="f-link">Link <span class="hint">(https:// only)</span></label><input id="f-link" maxlength="300" placeholder="https://example.com/product"></div>
+        </div>
+        <label for="f-features">Key features <span class="hint">(one per line, up to 8)</span></label>
+        <textarea id="f-features"></textarea>
+        <label for="f-keywords">Extra SEO keywords <span class="hint">(comma separated)</span></label>
+        <input id="f-keywords" maxlength="200">
+        <label class="check"><input type="checkbox" id="f-affiliate"> This product uses an affiliate link (adds a disclosure and #ad)</label>
+        <div class="row">
+          <button type="submit">Generate content</button>
+          <button type="button" id="btn-variant" class="ghost">Another variation</button>
+          <button type="button" id="btn-batch" class="ghost">Generate for ALL research products</button>
+          <button type="button" id="btn-reset" class="ghost">Reset form</button>
+        </div>
+      </form>
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="h-out">
+      <h2 id="h-out">2. Generated content <span class="hint">(drafts — review before publishing)</span></h2>
+      <div class="row" style="margin-top:0">
+        <button type="button" id="btn-copy-all" class="ghost">Copy all (Markdown)</button>
+        <button type="button" id="btn-dl-json" class="ghost">Download JSON</button>
+        <button type="button" id="btn-dl-csv" class="ghost">Download CSV</button>
+        <button type="button" id="btn-dl-md" class="ghost">Download Markdown</button>
+        <button type="button" id="btn-clear" class="ghost">Clear saved</button>
+      </div>
+      <div id="results" aria-live="polite"><p class="hint">Nothing generated yet. Fill in a product and press “Generate content”.</p></div>
+    </section>
+
+    <section class="panel" id="data-card" aria-labelledby="h-data">
+      <h2 id="h-data">Data card</h2>
+      <table>
+        <tr><th scope="row">Module</th><td>Product Content Agent — Day 3 (<code>ai-commerce-product-content-agent</code>)</td></tr>
+        <tr><th scope="row">Inputs</th><td>name, niche, audience, main benefit, price, format, tone, link, features, keywords, affiliate flag. Or the Day 2 <code>research-output.json</code> (<code>name, description, price, score, source</code>).</td></tr>
+        <tr><th scope="row">Outputs</th><td>5 titles, short + long description, bullets, SEO (title tag, meta description, slug, keywords, hashtags, JSON-LD), social captions (X, LinkedIn, Facebook, Instagram), compliance flags. Exports: JSON, CSV, Markdown.</td></tr>
+        <tr><th scope="row">Source of text</th><td>Deterministic templates and word heuristics in the <code>CONFIG</code> object. No AI model, no network calls.</td></tr>
+        <tr><th scope="row">Storage</th><td>Your browser’s <code>localStorage</code> only (last 20 packages). Use “Clear saved” to erase.</td></tr>
+        <tr><th scope="row">Privacy</th><td>No cookies, analytics, accounts or keys. Nothing leaves your device unless you copy or download it.</td></tr>
+        <tr><th scope="row">Limits</th><td>Template quality, not creative writing. Output is a draft: a human must check facts, claims and links before publishing. It never posts anything.</td></tr>
+        <tr><th scope="row">License</th><td>MIT. Full card: <code>docs/DATA_CARD.md</code></td></tr>
+        <tr><th scope="row">Owner / sponsor</th><td>Terrence Creig · Sponsored by CREIGNIFICENT LLC</td></tr>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Sponsored by CREIGNIFICENT LLC</strong> · Part of CREIGNIFICENT AI OS — Autonomous AI Commerce</p>
+    <p>Day 3 of the daily build · <a href="https://github.com/CreigT/ai-commerce-product-content-agent">Source on GitHub</a> · MIT License</p>
+  </footer>
+
+  <script>
+    // ==================== EASY CONFIG — every adjustable variable lives here ====================
+    const CONFIG = {
+      moduleName: "Product Content Agent",
+      moduleVersion: "1.0.0",
+      sponsor: "CREIGNIFICENT LLC",
+      storageKey: "aic-content-agent-v1",
+      maxSaved: 20,
+      maxFeatures: 8,
+      maxBullets: 5,
+      maxKeywords: 12,
+      maxHashtags: 6,
+      currency: "USD",
+      currencySymbol: "$",
+      limits: { title: 70, titleTag: 60, meta: 155, x: 280, instagram: 2200, linkedin: 700, facebook: 500 },
+      defaults: {
+        niche: "digital products",
+        audience: "small business owners",
+        benefit: "save time every week",
+        format: "instant digital download",
+        tone: "friendly",
+        price: ""
+      },
+      affiliateDisclosure: "Disclosure: this post contains an affiliate link. I may earn a commission at no extra cost to you.",
+      affiliateTag: "#ad",
+      titleTemplates: [
+        "{name} — {benefit}",
+        "{name} for {audience}",
+        "Get {name}: {benefit}",
+        "{name} — {Format}",
+        "{name}: {benefit} for {audience}"
+      ],
+      tones: {
+        friendly: {
+          openers: ["Meet", "Say hello to", "Introducing", "Looking for an easier way? Try"],
+          closers: ["Grab yours today.", "Try it today.", "Start using it today."],
+          hooks: ["Want to {benefit}?", "Ready to {benefit}?", "Here is a simple way to {benefit}."],
+          emoji: ["✨", "🚀", "💡"]
+        },
+        professional: {
+          openers: ["Introducing", "Presenting", "Now available:", "Designed for you:"],
+          closers: ["Get started today.", "Learn more and get started.", "Available now."],
+          hooks: ["Need to {benefit}?", "A practical way to {benefit}.", "Built to help you {benefit}."],
+          emoji: ["", "", ""]
+        },
+        bold: {
+          openers: ["Meet", "Stop wasting time. Meet", "Level up with", "Work smarter with"],
+          closers: ["Get it now.", "Do not wait — start today.", "Make the move today."],
+          hooks: ["Time to {benefit}.", "Stop guessing. {Benefit}.", "Ready to {benefit}? Start here."],
+          emoji: ["🔥", "⚡", "✅"]
+        }
+      },
+      descriptionTemplates: {
+        short: [
+          "{opener} {name} — made for {audience} who want to {benefit}. {closer}",
+          "{name} helps {audience} {benefit}. {Format}. {closer}",
+          "{opener} {name}: a simple {niche} product to help you {benefit}. {closer}"
+        ],
+        intro: [
+          "{opener} {name}, {aNiche} product built for {audience}. It helps you {benefit} without extra complexity.",
+          "{name} is {aFormat} for {audience}. The goal is simple: help you {benefit}.",
+          "{opener} {name}. If you are one of the {audience} looking to {benefit}, this is made for you."
+        ],
+        inside: [
+          "What you get: {features}.",
+          "Inside you will find: {features}.",
+          "Highlights include {features}."
+        ],
+        fit: [
+          "Best for {audience} working in {niche}. Delivered as {aFormat}.",
+          "Made for {audience}. Format: {format}.",
+          "Ideal if you work in {niche} and want to {benefit}. Format: {format}."
+        ],
+        close: [
+          "{closer} {pricePhrase}",
+          "{pricePhrase} {closer}"
+        ]
+      },
+      bulletTemplates: [
+        "{Feature}",
+        "{Feature} — helps you {benefit}",
+        "Includes {feature}",
+        "Built in: {feature}",
+        "{Feature}, ready to use"
+      ],
+      fallbackBullets: [
+        "Simple to use — no technical setup",
+        "Delivered as {aFormat}",
+        "Made for {audience}",
+        "Designed to help you {benefit}",
+        "Works on desktop and mobile"
+      ],
+      socialTemplates: {
+        x: ["{hook} {name} — {format}. {closer} {link}", "{emoji} {name}: {benefit}. {closer} {link}"],
+        linkedin: ["{hook}\n\n{name} is {aNiche} product for {audience}. It helps you {benefit}.\n\n{bulletsText}\n\n{closer} {link}"],
+        facebook: ["{emoji} {hook}\n\n{name} — made for {audience}.\n\n{bulletsText}\n\n{closer} {link}"],
+        instagram: ["{emoji} {hook}\n\n{name} — {format} for {audience}.\n\n{bulletsText}\n\n{closer}\nLink in bio.\n\n{hashtags}"]
+      },
+      stopwords: ["a","an","and","are","as","at","be","by","for","from","has","have","how","in","is","it","its","of","on","or","that","the","this","to","with","your","you","our","ready","into","up","more","can","will","get","use","using","made"],
+      smallWords: ["a","an","and","as","at","but","by","for","in","of","on","or","the","to","with","vs"],
+      riskyPhrases: ["guaranteed","guarantee","#1","number one","best in the world","risk-free","risk free","no risk","get rich","100%","instant results","cure","miracle","double your","earn $","make money fast","passive income"],
+      // Day 2 Research Agent output format, used by "Load sample research"
+      sampleResearch: [
+        { name: "prompts Pack for AI tools for small business", description: "AI-researched digital product in the AI tools for small business space focused on prompts. Ready for Content and Pricing Agents.", price: "$19", score: 87, source: "Product Research Agent — Day 2" },
+        { name: "Daily automation Report", description: "AI-researched digital product in the AI tools for small business space focused on automation. Ready for Content and Pricing Agents.", price: "$24", score: 92, source: "Product Research Agent — Day 2" },
+        { name: "AI tools for small business templates Templates", description: "AI-researched digital product in the AI tools for small business space focused on templates. Ready for Content and Pricing Agents.", price: "$29", score: 78, source: "Product Research Agent — Day 2" }
+      ]
+    };
+    // =========================================================================================
+
+    const $ = (id) => document.getElementById(id);
+    const state = { research: [], results: [], variant: 0 };
+
+    /* ---------- text helpers ---------- */
+    const clean = (s) => String(s == null ? "" : s).replace(/\s+/g, " ").trim();
+    const cap = (s) => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+    const lowerFirst = (s) => s ? s.charAt(0).toLowerCase() + s.slice(1) : s;
+    function titleCase(s) {
+      return clean(s).split(" ").map((w, i) => {
+        if (/^[A-Z0-9]{2,}$/.test(w)) return w;                       // keep acronyms like AI
+        const lw = w.toLowerCase();
+        return (i > 0 && CONFIG.smallWords.includes(lw)) ? lw : cap(lw);
+      }).join(" ");
+    }
+    function cutAt(s, max) {                                          // cut at a word boundary, never mid-word
+      s = clean(s);
+      if (s.length <= max) return s;
+      const cut = s.slice(0, max);
+      const sp = cut.lastIndexOf(" ");
+      return (sp > max * 0.5 ? cut.slice(0, sp) : cut).replace(/[\s,;:—|-]+$/, "");
+    }
+    function article(w) { w = clean(w); return (/^[aeiou]/i.test(w) && !/^(uni|use|eu)/i.test(w)) || /^(hr|html|mba|sms|sql|seo|faq)\b/i.test(w) ? "an" : "a"; }
+    function hash(str) { let h = 5381; for (let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) >>> 0; return h; }
+    function fill(tpl, vars) {
+      return tpl.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
+    }
+    function dedupe(arr) { const seen = new Set(); return arr.filter(x => { const k = x.toLowerCase(); if (!x || seen.has(k)) return false; seen.add(k); return true; }); }
+    function slugify(s) { return clean(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60); }
+    function safeUrl(u) {
+      u = clean(u);
+      if (!u) return "";
+      try { const p = new URL(u); return (p.protocol === "https:" || p.protocol === "http:") ? p.href : ""; } catch (e) { return ""; }
+    }
+    function parsePrice(p) {
+      const m = clean(p).replace(/,/g, "").match(/(\d+(?:\.\d{1,2})?)/);
+      return m ? Number(m[1]) : null;
+    }
+    function priceText(p) {
+      const n = parsePrice(p);
+      if (n === null) return "";
+      return CONFIG.currencySymbol + (Number.isInteger(n) ? n : n.toFixed(2));
+    }
+
+    /* ---------- heuristics ---------- */
+    function extractKeywords(prod) {
+      const base = [prod.niche, prod.name, prod.format, prod.audience, ...prod.features, prod.benefit].join(" ").toLowerCase();
+      const words = base.split(/[^a-z0-9]+/).filter(w => w.length > 2 && !CONFIG.stopwords.includes(w));
+      const freq = {};
+      words.forEach(w => { freq[w] = (freq[w] || 0) + 1; });
+      const phraseWords = new Set([prod.niche, prod.name, prod.audience].join(" ").toLowerCase().split(/[^a-z0-9]+/));
+      const singles = Object.keys(freq).filter(w => !phraseWords.has(w)).sort((a, b) => freq[b] - freq[a] || a.length - b.length);
+      const phrases = [prod.niche, prod.name, prod.audience].map(s => clean(s).toLowerCase()).filter(s => s && s.split(" ").length <= 5);
+      return dedupe([...prod.keywords.map(k => k.toLowerCase()), ...phrases, ...singles]).slice(0, CONFIG.maxKeywords);
+    }
+    function makeHashtags(prod, keywords) {
+      const tags = [...keywords].map(k => "#" + k.replace(/[^a-z0-9]/g, "")).filter(t => t.length > 3 && t.length <= 24);
+      tags.push("#" + (CONFIG.sponsor.toLowerCase().replace(/[^a-z0-9]/g, "")));
+      return dedupe(tags).slice(0, CONFIG.maxHashtags);
+    }
+    function flagRisks(prod, texts) {
+      const hay = (Object.values(prod).flat().join(" ") + " " + texts.join(" ")).toLowerCase();
+      const flags = CONFIG.riskyPhrases.filter(p => hay.includes(p)).map(p => `Contains “${p}” — only publish if you can prove it.`);
+      if (!safeUrl(prod.link)) flags.push("No valid https:// link — social captions have no link.");
+      if (!parsePrice(prod.price)) flags.push("No price detected — descriptions omit price.");
+      if (prod.features.length < 3) flags.push("Fewer than 3 features given — generic filler bullets were used. Add real features.");
+      return flags;
+    }
+
+    /* ---------- the agent ---------- */
+    function normalizeProduct(raw) {
+      const d = CONFIG.defaults;
+      const feats = (Array.isArray(raw.features) ? raw.features : String(raw.features || "").split("\n"))
+        .map(clean).filter(Boolean).slice(0, CONFIG.maxFeatures);
+      const kws = (Array.isArray(raw.keywords) ? raw.keywords : String(raw.keywords || "").split(","))
+        .map(clean).filter(Boolean);
+      return {
+        name: titleCase(clean(raw.name).slice(0, 120)),
+        niche: clean(raw.niche) || d.niche,
+        audience: clean(raw.audience) || d.audience,
+        benefit: lowerFirst(clean(raw.benefit)).replace(/[.!]+$/, "") || d.benefit,
+        price: clean(raw.price) || d.price,
+        format: clean(raw.format) || d.format,
+        tone: CONFIG.tones[raw.tone] ? raw.tone : d.tone,
+        link: safeUrl(raw.link),
+        features: feats,
+        keywords: kws,
+        affiliate: !!raw.affiliate
+      };
+    }
+
+    function generate(rawProduct, variant) {
+      const p = normalizeProduct(rawProduct);
+      if (!p.name) throw new Error("Product name is required.");
+      const tone = CONFIG.tones[p.tone];
+      const seed = hash(p.name + "|" + p.tone) + (variant || 0);
+      const pick = (arr, off) => arr[(seed + (off || 0)) % arr.length];
+      const price = priceText(p.price);
+      const feats = p.features;
+      const featList = feats.length ? (feats.length > 1 ? feats.slice(0, -1).map(lowerFirst).join(", ") + " and " + lowerFirst(feats[feats.length - 1]) : lowerFirst(feats[0])) : "";
+      const vars = {
+        name: p.name, niche: p.niche, audience: p.audience, benefit: p.benefit, Benefit: cap(p.benefit), format: p.format, Format: cap(p.format),
+        aFormat: article(p.format) + " " + p.format, aNiche: article(p.niche) + " " + p.niche,
+        opener: pick(tone.openers, 1), closer: pick(tone.closers, 2), hook: "", emoji: pick(tone.emoji, 3),
+        features: featList, link: p.link,
+        pricePhrase: price ? `Just ${price}.` : ""
+      };
+      vars.hook = fill(pick(tone.hooks, 4), vars);
+      const tidy = (s) => clean(s).replace(/(^|[.!?]\s+)([a-z])/g, (m, a, b) => a + b.toUpperCase()).replace(/\s+([.,!?:;])/g, "$1").replace(/\.\./g, ".").replace(/\?\s*\./g, "?");
+
+      // titles — 5 distinct, trimmed to limit
+      const titles = dedupe(CONFIG.titleTemplates.map((t, i) => cutAt(tidy(fill(t, vars)), CONFIG.limits.title)));
+
+      // descriptions
+      const dt = CONFIG.descriptionTemplates;
+      const shortDesc = tidy(fill(pick(dt.short, 5), vars));
+      const paragraphs = [
+        tidy(fill(pick(dt.intro, 6), vars)),
+        featList ? tidy(fill(pick(dt.inside, 7), vars)) : "",
+        tidy(fill(pick(dt.fit, 8), vars)),
+        tidy(fill(pick(dt.close, 9), vars))
+      ].filter(Boolean);
+      const longDesc = paragraphs.join("\n\n");
+
+      // bullets
+      const bullets = feats.map((f, i) => tidy(fill(pick(CONFIG.bulletTemplates, i), { ...vars, feature: lowerFirst(f), Feature: cap(f) })));
+      for (let i = 0; bullets.length < CONFIG.maxBullets && i < CONFIG.fallbackBullets.length; i++) {
+        bullets.push(tidy(fill(CONFIG.fallbackBullets[i], vars)));
+      }
+      const finalBullets = dedupe(bullets).slice(0, Math.max(CONFIG.maxBullets, Math.min(feats.length, CONFIG.maxFeatures)));
+
+      // SEO
+      const keywords = extractKeywords(p);
+      const hashtags = makeHashtags(p, keywords);
+      const metaBase = tidy(`${p.name}: ${p.format} for ${p.audience} to ${p.benefit}.${price ? " " + price + "." : ""} ${vars.closer}`);
+      const seo = {
+        titleTag: cutAt(`${p.name} | ${cap(p.niche)}`, CONFIG.limits.titleTag),
+        metaDescription: cutAt(metaBase, CONFIG.limits.meta),
+        slug: slugify(p.name),
+        keywords,
+        hashtags,
+        jsonLd: {
+          "@context": "https://schema.org", "@type": "Product", name: p.name,
+          description: cutAt(shortDesc, 300), category: p.niche,
+          ...(p.link ? { url: p.link } : {}),
+          ...(parsePrice(p.price) !== null ? { offers: { "@type": "Offer", price: String(parsePrice(p.price)), priceCurrency: CONFIG.currency, availability: "https://schema.org/InStock", ...(p.link ? { url: p.link } : {}) } } : {})
+        }
+      };
+
+      // social
+      const bulletsText = finalBullets.slice(0, 3).map(b => "• " + b).join("\n");
+      const sv = { ...vars, bulletsText, hashtags: hashtags.join(" ") };
+      const disclosure = p.affiliate ? CONFIG.affiliateDisclosure : "";
+      const mk = (key, limit, withTags) => {
+        let text = fill(pick(CONFIG.socialTemplates[key], 10), sv).split("\n").map(l => l.replace(/[ \t]+/g, " ").trim()).join("\n").replace(/\n{3,}/g, "\n\n").trim();
+        if (p.affiliate && !text.includes(CONFIG.affiliateTag)) text += (key === "x" ? " " : "\n\n") + CONFIG.affiliateTag;
+        if (disclosure && key !== "x") text += "\n" + disclosure;
+        if (withTags && key !== "instagram") text += "\n" + hashtags.slice(0, 3).join(" ");
+        if (text.length > limit) {                                    // drop trailing hashtags first, then hard cut
+          text = text.replace(/\n?(#\w+\s?)+$/g, "").trim();
+          if (text.length > limit) text = cutAt(text, limit - 1) + "…";
+        }
+        return text;
+      };
+      const social = {
+        x: mk("x", CONFIG.limits.x, false),
+        linkedin: mk("linkedin", CONFIG.limits.linkedin, true),
+        facebook: mk("facebook", CONFIG.limits.facebook, true),
+        instagram: mk("instagram", CONFIG.limits.instagram, false)
+      };
+
+      const flags = flagRisks(p, [shortDesc, longDesc, ...titles, ...finalBullets, ...Object.values(social)]);
+      return {
+        id: slugify(p.name) + "-" + hash(p.name + Date.now()).toString(36),
+        generatedAt: new Date().toISOString(),
+        module: CONFIG.moduleName + " v" + CONFIG.moduleVersion,
+        sponsor: CONFIG.sponsor,
+        status: "draft — human review required",
+        product: p, titles, description: { short: shortDesc, long: longDesc }, bullets: finalBullets, seo, social, flags
+      };
+    }
+
+    /* ---------- DOM helpers (textContent only — no innerHTML with user data) ---------- */
+    function el(tag, props, kids) {
+      const n = document.createElement(tag);
+      Object.entries(props || {}).forEach(([k, v]) => { if (k === "class") n.className = v; else if (k === "text") n.textContent = v; else n.setAttribute(k, v); });
+      (kids || []).forEach(k => n.appendChild(k));
+      return n;
+    }
+    function say(msg) { $("status").textContent = msg; }
+    async function copyText(text, label) {
+      try { await navigator.clipboard.writeText(text); }
+      catch (e) {
+        const ta = el("textarea", { "aria-hidden": "true" }); ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); } catch (e2) { say("Copy failed — select the text and copy manually."); ta.remove(); return; }
+        ta.remove();
+      }
+      say("Copied: " + label);
+    }
+    function copyBtn(text, label) {
+      const b = el("button", { type: "button", class: "ghost small", text: "Copy", "aria-label": "Copy " + label });
+      b.addEventListener("click", () => copyText(text, label));
+      return b;
+    }
+    function line(text, label, limit) {
+      const box = el("div", { class: "box", text });
+      const wrap = el("div", {}, [box]);
+      if (limit) wrap.appendChild(el("span", { class: "count" + (text.length > limit ? " over" : ""), text: `${text.length} / ${limit} characters` }));
+      return el("div", { class: "item" }, [wrap, copyBtn(text, label)]);
+    }
+    function section(title, nodes, copyAll) {
+      const head = el("h3", { text: title });
+      const wrap = el("div", {}, [head]);
+      nodes.forEach(n => wrap.appendChild(n));
+      if (copyAll) wrap.appendChild(el("div", { class: "row", style: "margin-top:.25rem" }, [copyBtn(copyAll, title + " (all)")]));
+      return wrap;
+    }
+
+    /* ---------- export ---------- */
+    function toMarkdown(pkg) {
+      const L = [];
+      L.push(`# ${pkg.product.name}`, `*${pkg.status} · generated ${pkg.generatedAt} · ${pkg.module} · Sponsored by ${pkg.sponsor}*`, "");
+      L.push("## Titles", ...pkg.titles.map(t => "- " + t), "");
+      L.push("## Short description", pkg.description.short, "", "## Long description", pkg.description.long, "");
+      L.push("## Bullets", ...pkg.bullets.map(b => "- " + b), "");
+      L.push("## SEO", `- Title tag: ${pkg.seo.titleTag}`, `- Meta description: ${pkg.seo.metaDescription}`, `- Slug: ${pkg.seo.slug}`, `- Keywords: ${pkg.seo.keywords.join(", ")}`, `- Hashtags: ${pkg.seo.hashtags.join(" ")}`, "");
+      L.push("## Social captions", "### X", pkg.social.x, "", "### LinkedIn", pkg.social.linkedin, "", "### Facebook", pkg.social.facebook, "", "### Instagram", pkg.social.instagram, "");
+      if (pkg.flags.length) L.push("## Review flags", ...pkg.flags.map(f => "- " + f), "");
+      return L.join("\n");
+    }
+    function csvCell(v) { let s = String(v == null ? "" : v).replace(/"/g, '""'); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s + '"'; }  // block spreadsheet formula injection
+    function toCsv(pkgs) {
+      const head = ["name", "price", "title_1", "title_2", "title_3", "short_description", "long_description", "bullets", "title_tag", "meta_description", "slug", "keywords", "hashtags", "x", "linkedin", "facebook", "instagram", "flags", "generated_at"];
+      const rows = pkgs.map(k => [k.product.name, k.product.price, k.titles[0], k.titles[1] || "", k.titles[2] || "", k.description.short, k.description.long, k.bullets.join(" | "), k.seo.titleTag, k.seo.metaDescription, k.seo.slug, k.seo.keywords.join(", "), k.seo.hashtags.join(" "), k.social.x, k.social.linkedin, k.social.facebook, k.social.instagram, k.flags.join(" | "), k.generatedAt]);
+      return [head, ...rows].map(r => r.map(csvCell).join(",")).join("\r\n");
+    }
+    function download(name, mime, text) {
+      const url = URL.createObjectURL(new Blob([text], { type: mime }));
+      const a = el("a", { href: url, download: name }); document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      say("Downloaded " + name);
+    }
+
+    /* ---------- render ---------- */
+    function renderPackage(pkg, idx) {
+      const root = el("section", { class: "panel pkg", "aria-label": "Content for " + pkg.product.name });
+      root.appendChild(el("h2", { text: pkg.product.name }));
+      root.appendChild(el("p", { class: "hint", text: `${pkg.status} · tone: ${pkg.product.tone} · ${new Date(pkg.generatedAt).toLocaleString()}` }));
+      if (pkg.flags.length) {
+        const f = el("div", { class: "flags", role: "note" }, [el("strong", { text: "Review before publishing:" })]);
+        const ul = el("ul"); pkg.flags.forEach(x => ul.appendChild(el("li", { text: x }))); f.appendChild(ul); root.appendChild(f);
+      } else root.appendChild(el("p", { class: "ok", text: "No automatic flags — still review before publishing." }));
+
+      root.appendChild(section("Titles", pkg.titles.map((t, i) => line(t, "title " + (i + 1), CONFIG.limits.title))));
+      root.appendChild(section("Description", [line(pkg.description.short, "short description"), line(pkg.description.long, "long description")]));
+      root.appendChild(section("Bullets", pkg.bullets.map((b, i) => line(b, "bullet " + (i + 1))), pkg.bullets.map(b => "• " + b).join("\n")));
+      root.appendChild(section("SEO", [
+        line(pkg.seo.titleTag, "title tag", CONFIG.limits.titleTag),
+        line(pkg.seo.metaDescription, "meta description", CONFIG.limits.meta),
+        line(pkg.seo.slug, "slug"),
+        line(pkg.seo.keywords.join(", "), "keywords"),
+        line(pkg.seo.hashtags.join(" "), "hashtags"),
+        line(JSON.stringify(pkg.seo.jsonLd, null, 2), "JSON-LD product markup")
+      ]));
+      root.appendChild(section("Social captions", [
+        line(pkg.social.x, "X caption", CONFIG.limits.x),
+        line(pkg.social.linkedin, "LinkedIn caption", CONFIG.limits.linkedin),
+        line(pkg.social.facebook, "Facebook caption", CONFIG.limits.facebook),
+        line(pkg.social.instagram, "Instagram caption", CONFIG.limits.instagram)
+      ]));
+      const row = el("div", { class: "row" });
+      const bMd = el("button", { type: "button", class: "ghost small", text: "Copy this product (Markdown)" });
+      bMd.addEventListener("click", () => copyText(toMarkdown(pkg), "product content"));
+      const bJson = el("button", { type: "button", class: "ghost small", text: "Download this JSON" });
+      bJson.addEventListener("click", () => download(pkg.seo.slug + "-content.json", "application/json", JSON.stringify(pkg, null, 2)));
+      const bRm = el("button", { type: "button", class: "ghost small", text: "Remove" });
+      bRm.addEventListener("click", () => { state.results.splice(idx, 1); persist(); renderResults(); });
+      [bMd, bJson, bRm].forEach(b => row.appendChild(b));
+      root.appendChild(row);
+      return root;
+    }
+    function renderResults() {
+      const box = $("results"); box.textContent = "";
+      if (!state.results.length) { box.appendChild(el("p", { class: "hint", text: "Nothing generated yet. Fill in a product and press “Generate content”." })); return; }
+      state.results.forEach((pkg, i) => box.appendChild(renderPackage(pkg, i)));
+    }
+    function persist() {
+      try { localStorage.setItem(CONFIG.storageKey, JSON.stringify(state.results.slice(0, CONFIG.maxSaved))); } catch (e) { /* storage may be disabled */ }
+    }
+    function restore() {
+      try { const s = JSON.parse(localStorage.getItem(CONFIG.storageKey) || "[]"); if (Array.isArray(s)) state.results = s.slice(0, CONFIG.maxSaved); } catch (e) { state.results = []; }
+    }
+
+    /* ---------- form wiring ---------- */
+    const FIELDS = ["name", "niche", "audience", "benefit", "price", "format", "tone", "link", "features", "keywords"];
+    function readForm() {
+      const o = {}; FIELDS.forEach(f => { o[f] = $("f-" + f).value; }); o.affiliate = $("f-affiliate").checked; return o;
+    }
+    function writeForm(o) {
+      FIELDS.forEach(f => { $("f-" + f).value = Array.isArray(o[f]) ? o[f].join(f === "features" ? "\n" : ", ") : (o[f] || ""); });
+      $("f-affiliate").checked = !!o.affiliate;
+    }
+    function resetForm() {
+      writeForm({ niche: "", audience: "", benefit: "", price: "", format: "", tone: CONFIG.defaults.tone });
+      $("f-name").value = ""; say("");
+    }
+    function fromResearch(item) {
+      const d = clean(item.description);
+      const m = d.match(/in the (.+?) space(?: focused on (.+?))?\./i);
+      const niche = m ? m[1] : "";
+      const focus = m && m[2] ? m[2] : "";
+      return {
+        name: item.name, niche, price: item.price,
+        benefit: focus ? `get more done with ${focus}` : "",
+        features: focus ? [`Ready-to-use ${focus} content`, "Easy to edit and customize"] : [],
+        keywords: focus ? [focus] : [], tone: CONFIG.defaults.tone
+      };
+    }
+    function loadResearch(list, from) {
+      if (!Array.isArray(list)) throw new Error("JSON must be an array of products.");
+      const items = list.filter(x => x && typeof x === "object" && clean(x.name)).slice(0, 50);
+      if (!items.length) throw new Error("No products with a “name” field found.");
+      state.research = items;
+      const sel = $("research-pick"); sel.textContent = "";
+      sel.appendChild(el("option", { value: "", text: `— ${items.length} loaded (${from}) — choose one —` }));
+      items.forEach((it, i) => sel.appendChild(el("option", { value: String(i), text: clean(it.name).slice(0, 80) + (it.score ? ` (score ${Number(it.score) || 0})` : "") })));
+      say(`Loaded ${items.length} research product(s).`);
+    }
+    function safeLoad(fn) { try { fn(); } catch (e) { say("Error: " + e.message); } }
+
+    function addResult(pkg) {
+      state.results.unshift(pkg); state.results = state.results.slice(0, CONFIG.maxSaved); persist(); renderResults();
+    }
+
+    function init() {
+      Object.keys(CONFIG.tones).forEach(t => $("f-tone").appendChild(el("option", { value: t, text: cap(t) })));
+      $("f-tone").value = CONFIG.defaults.tone;
+      $("f-niche").placeholder = CONFIG.defaults.niche;
+      $("f-audience").placeholder = CONFIG.defaults.audience;
+      $("f-benefit").placeholder = CONFIG.defaults.benefit;
+      $("f-format").placeholder = CONFIG.defaults.format;
+      restore(); renderResults();
+
+      $("product-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        safeLoad(() => { state.variant = 0; addResult(generate(readForm(), 0)); say("Generated. Review the draft below, then copy or export."); });
+      });
+      $("btn-variant").addEventListener("click", () => safeLoad(() => {
+        state.variant += 1; addResult(generate(readForm(), state.variant)); say("Generated variation " + state.variant + ".");
+      }));
+      $("btn-batch").addEventListener("click", () => safeLoad(() => {
+        if (!state.research.length) throw new Error("Load research products first.");
+        state.research.slice().reverse().forEach(it => addResult(generate(fromResearch(it), 0)));
+        say(`Generated content for ${state.research.length} research product(s).`);
+      }));
+      $("btn-reset").addEventListener("click", resetForm);
+      $("btn-load-sample").addEventListener("click", () => safeLoad(() => { loadResearch(CONFIG.sampleResearch, "sample"); $("research-json").value = JSON.stringify(CONFIG.sampleResearch, null, 2); }));
+      $("btn-load-json").addEventListener("click", () => safeLoad(() => { let d; try { d = JSON.parse($("research-json").value); } catch (e) { throw new Error("That is not valid JSON."); } loadResearch(d, "pasted"); }));
+      $("research-file").addEventListener("change", (e) => {
+        const f = e.target.files[0]; if (!f) return;
+        if (f.size > 500000) { say("Error: file too large (500 KB max)."); return; }
+        const r = new FileReader();
+        r.onload = () => safeLoad(() => { $("research-json").value = String(r.result); loadResearch(JSON.parse(String(r.result)), f.name); });
+        r.onerror = () => say("Error: could not read file.");
+        r.readAsText(f);
+      });
+      $("research-pick").addEventListener("change", (e) => { if (e.target.value !== "") { writeForm(fromResearch(state.research[Number(e.target.value)])); say("Form filled from research. Add features for better output, then generate."); } });
+      const need = () => { if (!state.results.length) { say("Nothing to export yet."); return false; } return true; };
+      $("btn-copy-all").addEventListener("click", () => need() && copyText(state.results.map(toMarkdown).join("\n---\n\n"), "all content (Markdown)"));
+      $("btn-dl-json").addEventListener("click", () => need() && download("product-content.json", "application/json", JSON.stringify(state.results, null, 2)));
+      $("btn-dl-csv").addEventListener("click", () => need() && download("product-content.csv", "text/csv", toCsv(state.results)));
+      $("btn-dl-md").addEventListener("click", () => need() && download("product-content.md", "text/markdown", state.results.map(toMarkdown).join("\n---\n\n")));
+      $("btn-clear").addEventListener("click", () => { state.results = []; try { localStorage.removeItem(CONFIG.storageKey); } catch (e) {} renderResults(); say("Saved content cleared."); });
+    }
+    init();
+  </script>
+</body>
+</html>
